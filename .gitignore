@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+.vs/
+*.user
+*.mp4
+*.mov
+*.exe
+*.zip
+.DS_Store

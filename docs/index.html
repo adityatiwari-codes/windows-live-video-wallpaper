@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Video Wallpaper for Windows — Setup & Tutorial</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #111520;
+      --surface-2: #171c2b;
+      --border: #252c40;
+      --text: #eef2ff;
+      --muted: #9aa5c4;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --code-bg: #0c1018;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #10203a 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 0%, #bae6fd 55%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07090e;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 40px 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .card h3 { font-size: 1rem; margin-bottom: 6px; color: #fff; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+
+    section { margin-top: 52px; }
+
+    h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    p.desc { color: var(--muted); margin-bottom: 14px; }
+
+    .code-wrap {
+      position: relative;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 12px 0 20px;
+      overflow: hidden;
+    }
+
+    pre {
+      padding: 16px 52px 16px 18px;
+      overflow-x: auto;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.87rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { color: #fff; border-color: var(--accent); }
+    .copy-btn.copied { color: var(--green); border-color: var(--green); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    th { background: var(--surface-2); color: #fff; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { font-weight: 600; color: #fff; white-space: nowrap; }
+    td { color: var(--muted); }
+
+    .callout {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      color: #e0f2fe;
+    }
+
+    footer {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <span class="badge">Windows 10 &amp; 11 · Single-File .EXE · C# + Win32 WorkerW</span>
+      <h1>Live Video Wallpaper for Windows</h1>
+      <p class="subtitle">
+        Loop any custom 4K MP4 or MOV video seamlessly behind your Windows desktop icons across all monitors — zero setup, single executable.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/adityatiwari-codes/windows-live-video-wallpaper/releases/latest">Download LiveVideoWallpaper.exe</a>
+        <a class="btn btn-secondary" href="https://github.com/adityatiwari-codes/windows-live-video-wallpaper" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Zero-Setup .EXE</h3>
+        <p>Self-contained Windows x64 binary — download and double-click. No .NET runtime or installer required.</p>
+      </div>
+      <div class="card">
+        <h3>Multi-Monitor Ready</h3>
+        <p>Automatically spans every connected monitor behind your desktop icons and adapts to display changes.</p>
+      </div>
+      <div class="card">
+        <h3>Sleep &amp; Wake Aware</h3>
+        <p>Automatically pauses playback when your PC sleeps and resumes smoothly when you wake it up.</p>
+      </div>
+    </div>
+
+    <section id="install">
+      <h2><span class="step-num">1</span> Download &amp; Run (No Terminal Needed)</h2>
+      <p class="desc">
+        1. Download <code>LiveVideoWallpaper.exe</code> from the <a href="https://github.com/adityatiwari-codes/windows-live-video-wallpaper/releases/latest">GitHub Releases page</a>.<br />
+        2. Double-click <code>LiveVideoWallpaper.exe</code> (if Windows SmartScreen prompts you, click <strong>More info → Run anyway</strong>).<br />
+        3. Select any <code>.mp4</code> or <code>.mov</code> video in the file picker — it immediately starts looping behind your desktop icons!
+      </p>
+    </section>
+
+    <section id="controls">
+      <h2><span class="step-num">2</span> System Tray Controls</h2>
+      <p class="desc">
+        Right-click the <strong>Live Video Wallpaper</strong> icon in your bottom-right Windows system tray:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tray Option</th>
+            <th>What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Choose Video File…</td>
+            <td>Pick any local MP4, MOV, M4V, WMV, or AVI video. Remembered automatically.</td>
+          </tr>
+          <tr>
+            <td>Pause / Resume Wallpaper</td>
+            <td>Freeze or resume your live desktop wallpaper at any time.</td>
+          </tr>
+          <tr>
+            <td>Unmute / Mute Video Audio</td>
+            <td>Muted by default; click once to hear the video's audio track.</td>
+          </tr>
+          <tr>
+            <td>Launch at Startup</td>
+            <td>Automatically starts your live wallpaper whenever you sign in to Windows.</td>
+          </tr>
+          <tr>
+            <td>Quit Live Wallpaper</td>
+            <td>Exits cleanly and restores your static Windows wallpaper.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="build">
+      <h2><span class="step-num">3</span> Build from Source (Optional)</h2>
+      <p class="desc">
+        If you prefer compiling it yourself on Windows with the .NET 8 SDK:
+      </p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code>git clone https://github.com/adityatiwari-codes/windows-live-video-wallpaper.git
+cd windows-live-video-wallpaper
+.\build.ps1
+.\publish\LiveVideoWallpaper.exe</code></pre>
+      </div>
+    </section>
+
+    <section id="tips">
+      <h2><span class="step-num">4</span> 4K Video &amp; Clean Desktop Tips</h2>
+      <div class="callout">
+        <strong>Video not playing?</strong> Convert VP9/AV1/MKV downloads to universal hardware-accelerated <strong>4K H.264 MP4</strong> with <code>ffmpeg</code>:
+      </div>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre><code>winget install Gyan.FFmpeg
+ffmpeg -i input.mp4 -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart output_4k.mp4</code></pre>
+      </div>
+      <p class="desc">
+        <strong>Hide Desktop Icons (without deleting anything):</strong> Right-click an empty spot on your Desktop → <strong>View</strong> → uncheck <strong>Show desktop icons</strong>.
+      </p>
+    </section>
+
+    <footer>
+      Built with C# (.NET 8 WPF) &amp; Win32 WorkerW · Open Source under the MIT License ·
+      <a href="https://github.com/adityatiwari-codes/windows-live-video-wallpaper" target="_blank" rel="noopener">GitHub Repository</a>
+    </footer>
+  </div>
+
+  <script>
+    function copyCode(btn) {
+      const text = btn.nextElementSibling.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "Copy";
+          btn.classList.remove("copied");
+        }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>

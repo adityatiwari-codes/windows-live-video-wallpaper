@@ -1,0 +1,54 @@
+name: Build & Release Windows App
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Publish self-contained single-file Windows x64 EXE
+        run: |
+          dotnet publish LiveVideoWallpaper.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:DebugType=none `
+            -p:DebugSymbols=false `
+            -o publish
+
+      - name: Package ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive -Path publish/LiveVideoWallpaper.exe -DestinationPath publish/LiveVideoWallpaper-win-x64.zip -Force
+          Get-ChildItem publish
+
+      - name: Create or update v1.0.0 Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Live Video Wallpaper v1.0.0 (Windows x64)
+          body: |
+            ### Live Video Wallpaper for Windows 10 / 11 (x64)
+
+            - **Direct Download:** Download `LiveVideoWallpaper.exe` below and double-click to run — no installation or .NET runtime required.
+            - **Tutorial & Usage Guide:** https://adityatiwari-codes.github.io/windows-live-video-wallpaper/
+          files: |
+            publish/LiveVideoWallpaper.exe
+            publish/LiveVideoWallpaper-win-x64.zip
